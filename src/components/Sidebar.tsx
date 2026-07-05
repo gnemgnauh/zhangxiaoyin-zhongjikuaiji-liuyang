@@ -1,4 +1,3 @@
-import type { UserProgress } from '../types';
 import { CHAPTER_META } from '../types';
 
 interface Props {

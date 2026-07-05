@@ -4,7 +4,7 @@ export interface Question {
   chapterTitle: string;
   pointTitle: string;
   difficulty: '易' | '中' | '难';
-  type: 'single' | 'judge';
+  type: 'single' | 'judge' | 'multi';
   stem: string;
   options: string[];
   answer: string;

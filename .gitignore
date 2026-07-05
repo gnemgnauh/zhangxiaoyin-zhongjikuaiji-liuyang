@@ -3,3 +3,6 @@ dist
 .vite
 *.log
 *.exe
+deploy.ps1
+.claude/
+.github/

@@ -1,30 +1,47 @@
 @import "tailwindcss";
 
+/* ============================================
+   Claude-inspired warm theme for 中级会计题库
+   ============================================ */
+
 @theme {
-  --color-bg-primary: #1a1b23;
-  --color-bg-secondary: #22232d;
-  --color-bg-tertiary: #2a2b37;
-  --color-bg-hover: #2e303a;
-  --color-border-primary: #2e303a;
-  --color-border-accent: rgba(192, 132, 252, 0.3);
-  --color-text-primary: #e5e7eb;
-  --color-text-secondary: #9ca3af;
-  --color-text-muted: #6b7280;
-  --color-accent: #c084fc;
-  --color-accent-hover: #a855f7;
-  --color-accent-bg: rgba(192, 132, 252, 0.12);
-  --color-success: #4ade80;
-  --color-success-bg: rgba(74, 222, 128, 0.12);
-  --color-danger: #f87171;
-  --color-danger-bg: rgba(248, 113, 113, 0.12);
-  --color-warning: #fbbf24;
-  --color-warning-bg: rgba(251, 191, 36, 0.12);
-  --color-info: #60a5fa;
-  --color-info-bg: rgba(96, 165, 250, 0.12);
+  /* ── Background layers ── */
+  --color-bg-primary: #faf8f3;
+  --color-bg-secondary: #f4f0e8;
+  --color-bg-tertiary: #ede7dc;
+  --color-bg-hover: #e5ded0;
+
+  /* ── Borders ── */
+  --color-border-primary: #e0d9cc;
+  --color-border-accent: rgba(168, 124, 60, 0.25);
+
+  /* ── Text ── */
+  --color-text-primary: #2c2416;
+  --color-text-secondary: #5e5544;
+  --color-text-muted: #9a8e7b;
+
+  /* ── Accent (warm amber, restrained) ── */
+  --color-accent: #a87c3c;
+  --color-accent-hover: #8b642e;
+  --color-accent-bg: rgba(168, 124, 60, 0.08);
+
+  /* ── Semantic colors (softer, warm-toned) ── */
+  --color-success: #5a8a4a;
+  --color-success-bg: rgba(90, 138, 74, 0.09);
+  --color-danger: #b85c4a;
+  --color-danger-bg: rgba(184, 92, 74, 0.09);
+  --color-warning: #b8862a;
+  --color-warning-bg: rgba(184, 134, 42, 0.09);
+  --color-info: #5a7a9a;
+  --color-info-bg: rgba(90, 122, 154, 0.09);
+
+  /* ── Typography ── */
+  --font-serif: "Source Serif 4", Georgia, "Noto Serif SC", serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, Consolas, monospace;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
+/* ── Reset & Base ── */
 * {
   box-sizing: border-box;
 }
@@ -37,17 +54,25 @@ html, body, #root {
 
 body {
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 15px;
+  line-height: 1.7;
   color: var(--color-text-primary);
   background: var(--color-bg-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0.01em;
 }
 
-/* Scrollbar styling */
+/* ── Headings use serif font for Claude-like editorial feel ── */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* ── Scrollbar (subtle) ── */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 5px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
@@ -60,19 +85,44 @@ body {
   background: var(--color-text-muted);
 }
 
-/* Sidebar link */
+/* ── Links ── */
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+/* ── Sidebar link ── */
 .sidebar-link {
   display: block;
-  padding: 6px 10px;
-  border-radius: 6px;
-  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  line-height: 1.5;
   color: var(--color-text-secondary);
   background: transparent;
   border: none;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  transition: background 0.18s, color 0.18s;
+  text-align: left;
+  font-family: var(--font-sans);
+  letter-spacing: 0.01em;
 }
 .sidebar-link:hover {
-  background: var(--color-bg-hover);
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+/* ── Focus ring (subtle) ── */
+input:focus-visible, button:focus-visible {
+  outline: 2px solid var(--color-border-accent);
+  outline-offset: 2px;
+}
+
+/* ── Selection ── */
+::selection {
+  background: rgba(168, 124, 60, 0.2);
   color: var(--color-text-primary);
 }

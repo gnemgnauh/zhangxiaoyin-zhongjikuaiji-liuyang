@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { CHAPTER_META } from '../types';
-import type { UserProgress } from '../types';
+import { useLocalStorage } from '../hooks/useLocalStorage';
 
 interface Props {
   progress: ReturnType<typeof import('../hooks/useProgress').useProgress>;
@@ -12,9 +13,55 @@ export default function Dashboard({ progress, onSelectChapter }: Props) {
     ? Math.round((totalStats.correct / totalStats.completed) * 100)
     : 0;
 
+  // Share API key state via the same localStorage key as useChat
+  const [apiKey, setApiKey] = useLocalStorage('zhongji-api-key', '');
+  const [showKey, setShowKey] = useState(false);
+  const hasKey = apiKey.trim().length > 0;
+
   return (
     <div className="max-w-4xl mx-auto">
-      <h1 className="text-3xl font-medium text-text-primary mb-8">学习仪表盘</h1>
+      <h1 className="text-3xl font-medium text-text-primary mb-6" style={{ fontFamily: 'var(--font-serif)' }}>学习仪表盘</h1>
+
+      {/* ── API Key setup card ── */}
+      <div className={`border rounded-lg p-5 mb-8 transition-colors ${hasKey ? 'border-success/30 bg-success-bg' : 'border-border-accent bg-accent-bg'}`}>
+        <div className="flex items-start gap-4">
+          <span className="text-2xl flex-shrink-0">{hasKey ? '🔌' : '🔑'}</span>
+          <div className="flex-1 min-w-0">
+            <h3 className="font-medium text-text-primary mb-1" style={{ fontFamily: 'var(--font-serif)' }}>
+              {hasKey ? 'API 已就绪' : '设置 API Key'}
+            </h3>
+            <p className="text-sm text-text-secondary leading-relaxed mb-3">
+              {hasKey
+                ? 'AI 答疑功能已激活。开始做题后，右下方的 AI 助手可以帮你解答疑问、讲解原理。'
+                : '使用 AI 答疑功能需要 DeepSeek API Key。在下方输入后即可在答题时随时请教 AI 辅导老师。'
+              }
+            </p>
+            <div className="flex gap-2">
+              <div className="flex-1 relative">
+                <input
+                  type={showKey ? 'text' : 'password'}
+                  value={apiKey}
+                  onChange={(e) => setApiKey(e.target.value)}
+                  placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                  className="w-full bg-bg-primary border border-border-primary rounded-md px-3 py-2 text-sm text-text-primary placeholder-text-muted outline-none focus:border-border-accent transition-colors font-mono"
+                />
+              </div>
+              <button
+                onClick={() => setShowKey(!showKey)}
+                className="px-3 py-2 text-xs text-text-muted hover:text-text-secondary border border-border-primary rounded-md hover:bg-bg-hover transition-colors flex-shrink-0"
+                title={showKey ? '隐藏' : '显示'}
+              >
+                {showKey ? '🙈' : '👁'}
+              </button>
+            </div>
+            {!hasKey && (
+              <div className="mt-3 text-xs text-text-muted leading-relaxed">
+                <p>💡 <strong>没有 Key？</strong>前往 <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener" className="text-accent hover:underline">platform.deepseek.com</a> 注册即可免费获取。新用户通常赠送额度，足够日常使用。</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
 
       {/* Overall stats cards */}
       <div className="grid grid-cols-4 gap-4 mb-8">
@@ -25,7 +72,7 @@ export default function Dashboard({ progress, onSelectChapter }: Props) {
       </div>
 
       {/* Chapter progress grid */}
-      <h2 className="text-lg font-medium text-text-primary mb-4">章节进度</h2>
+      <h2 className="text-lg font-medium text-text-primary mb-4" style={{ fontFamily: 'var(--font-serif)' }}>章节进度</h2>
       <div className="grid grid-cols-5 gap-3">
         {CHAPTER_META.map(ch => {
           const stats = progress.getChapterProgress(ch.id);

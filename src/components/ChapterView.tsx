@@ -1,4 +1,4 @@
-import type { Chapter, Question, UserProgress } from '../types';
+import type { Chapter, Question } from '../types';
 
 interface Props {
   chapter: Chapter;

@@ -65,7 +65,7 @@ export default function App() {
       <div className="flex h-full bg-bg-primary text-text-primary">
         {/* Sidebar */}
         <aside
-          className={`${sidebarOpen ? 'w-64' : 'w-12'} transition-all duration-200 flex-shrink-0 border-r border-border-primary bg-bg-secondary flex flex-col overflow-hidden`}
+          className={`${sidebarOpen ? 'w-60' : 'w-12'} transition-all duration-300 flex-shrink-0 border-r border-border-primary bg-bg-secondary flex flex-col overflow-hidden`}
         >
           <div className="p-3 border-b border-border-primary flex items-center justify-between">
             {sidebarOpen && (
